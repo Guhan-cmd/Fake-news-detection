@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">AI-powered verification workflow</p>
+                <h1>Fake News Detection System</h1>
+                <p class="hero-text">
+                    Check custom news text or scan live headlines through the full stack:
+                    browser, Spring Boot, Flask, and the trained NLP model.
+                </p>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel manual-check">
+                <div class="section-heading">
+                    <h2>Analyze News Text</h2>
+                    <p>Paste a headline, article excerpt, or social post.</p>
+                </div>
+
+                <form id="news-form">
+                    <label class="sr-only" for="news-text">News Text</label>
+                    <textarea id="news-text" placeholder="Enter the news content you want to verify..." rows="8"></textarea>
+                    <button id="analyze-button" type="submit">Analyze News</button>
+                </form>
+
+                <div id="manual-result" class="result-card hidden" aria-live="polite"></div>
+            </section>
+
+            <section class="panel headlines-panel">
+                <div class="section-heading with-action">
+                    <div>
+                        <h2>Latest Headlines</h2>
+                        <p>Load current headlines and score each item automatically.</p>
+                    </div>
+                    <button id="load-headlines" type="button" class="secondary-button">Load Latest Headlines</button>
+                </div>
+
+                <div id="news-error" class="inline-error hidden"></div>
+                <div id="headlines-list" class="articles-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
